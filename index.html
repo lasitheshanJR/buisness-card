@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Birthday Story for You — Mom, Father, Sister, Brother</title>
+  <meta name="description"content="A heartfelt birthday story website for Mom, Father, Sister, and Brother. Photos, wishes, memories, and a candle-lighting finale."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+  <style>
+    /* Page-specific tweaks on top of the design system */
+    .chapter-letter-col { display: flex; flex-direction: column; gap: 26px; }
+    .chapter-letter-col .letter-sheet { margin-bottom: 0; }
+    .wishes-grid .wish-card .wish-card-text { white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+
+  <!-- Reading Progress -->
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <!-- Navigation -->
+  <nav class="site-nav" id="siteNav">
+    <div class="nav-brand">
+      <span class="nav-brand-dot"></span>
+      <span id="navBrandName">A Birthday Story</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#hero" class="is-active">Home</a>
+      <a href="#prologue">Prologue</a>
+      <a href="#chapters">Chapters</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#album">Album</a>
+      <a href="#wishes">Wishes</a>
+      <a href="#candle">Candle</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-pill-btn" id="musicToggle" aria-label="Play birthday music">
+        <span class="music-bars"><span></span><span></span><span></span></span>
+        <span class="icon-pill-label">Music</span>
+      </button>
+      <button class="icon-pill-btn" id="customizeBtn" aria-label="Personalize story">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82-.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0 0-1.82l.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1.51-1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="icon-pill-label">Personalize</span>
+      </button>
+      <button class="nav-mobile-toggle" id="navMobileToggle" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav-mobile-menu" id="navMobileMenu">
+    <a href="#hero">Home</a>
+    <a href="#prologue">Prologue</a>
+    <a href="#chapters">Chapters</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#album">Album</a>
+    <a href="#wishes">Wishes</a>
+    <a href="#candle">Candle</a>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero" id="hero">
+    <div class="hero-media">
+      <img id="heroImg" src="assets/photos/hero.jpg" alt="Birthday hero background"/>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-motes" id="heroMotes"></div>
+    <div class="hero-inner">
+      <div class="hero-date-pill" id="heroDatePill">Celebrating a Beautiful Life</div>
+      <div class="hero-eyebrow" id="heroEyebrow">A Birthday Story</div>
+      <h1 class="hero-title" id="heroTitle">Happy Birthday, <em id="heroName">Mom</em></h1>
+      <p class="hero-subtitle" id="heroSubtitle">The first love, the forever home.</p>
+      <div class="hero-family-strip" id="heroFamilyStrip"></div>
+      <div class="hero-actions">
+        <a href="#prologue" class="btn btn-primary">Begin the Story</a>
+        <a href="#album" class="btn btn-outline">View Memory Album</a>
+      </div>
+      <div class="hero-scroll-hint">
+        <div class="scroll-line"></div>
+        <span>Scroll to begin</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Prologue -->
+  <section class="prologue" id="prologue">
+    <div class="container-narrow">
+      <p class="eyebrow left">The Beginning</p>
+      <h2 class="prologue-quote" data-reveal data-reveal-delay="1">“<span id="prologueQuote"></span>”</h2>
+      <p class="prologue-body" data-reveal data-reveal-delay="2"><span id="prologueBody"></span></p>
+      <div class="prologue-signature" data-reveal data-reveal-delay="3"><span id="prologueSignature"></span></div>
+      <div class="ornament-divider">* * *</div>
+      <h2 class="section-title" style="margin-top:10px;"><span id="chaptersHeading">Four Chapters. Four Hearts.</span></h2>
+      <p class="section-desc" style="color:var(--ink-muted);"><span id="chaptersDesc">One story, told through the people who shaped it.</span></p>
+      <div class="chapter-index-grid" id="chapterIndexGrid"></div>
+    </div>
+  </section>
+</body>
+</html>
+  <-- 1. Insert base Person details
+INSERT INTO PERSON (person_id, first_name, last_name, dob, nic, phone_number, address, postal_code)
+VALUES (1, 'Lasith', 'Eshan', '2000-01-01', '200012345678', '0771234567', 'Katubedda, Moratuwa', '10400');
+
+-- 2. Insert Staff Profile (required for ADMIN/STAFF user roles)
+INSERT INTO STAFF_PROFILE (person_id, staff_role, branch_id, department, salary)
+VALUES (1, 'ADMIN', 1, 'IT', Chapters -->
+  <section id="chapters" style="padding:0;">
+    <-- 1. Insert base Person details
+INSERT INTO PERSON (person_id, first_name, last_name, dob, nic, phone_number, address, postal_code)
+VALUES (1, 'Lasith', 'Eshan', '2000-01-01', '200012345678', '0771234567', 'Katubedda, Moratuwa', '10400');
+
+-- 2. Insert Staff Profile (required for ADMIN/STAFF user roles)
+INSERT INTO STAFF_PROFILE (person_id, staff_role, branch_id, department, salary)
+VALUES (1, 'ADMIN', 1, 'IT', Chapter 1: Mom -->
+    <section class="story-chapter" id="chapter-mom" style="--chapter-accent:var(--mom-accent);--chapter-tint:var(--mom-tint);">
+      <div class="chapter-watermark">MOM</div>
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-numeral-line"><span>01</span><span class="rule"></span></div>
+          <h2 class="chapter-title"><span id="chap1Title">Chapter One — Mom</span> <em id="chap1Subtitle">My First Home</em></h2>
+          <div class="chapter-meta"><span id="chap1Date">A lifetime of mornings</span><span>·</span><span>Chapter 1 of 4</span></div>
+        </div>
+        <div class="chapter-grid">
+          <div class="chapter-media-col">
+            <div class="chapter-hero-frame" id="chap1HeroFrame" role="button" tabindex="0">
+              <div class="chapter-hero-img-wrap"><img id="chap1MainPhoto" src="" alt=""/></div>
+              <div class="chapter-hero-caption"><span class="script" id="chap1MainCaption"></span><span class="date" id="chap1MainDate"></span></div>
+            </div>
+            <div class="chapter-mini-gallery" id="chap1MiniGallery"></div>
+          </div>
+          <div class="chapter-letter-col">
+            <div class="letter-sheet">
+              <div class="letter-opening-quote" id="chap1OpeningQuote"></div>
+              <div class="letter-body-wrap">
+                <div class="letter-body" id="chap1LetterBody"></div>
+              </div>
+              <button class="wax-seal-btn" id="chap1SealBtn" aria-label="Read the full letter">Read the full letter</button>
+              <div class="letter-seal-fade"></div>
+              <div class="letter-signoff">
+                <p class="letter-signoff-closing" id="chap1SignoffClosing"></p>
+                <p class="letter-signoff-name" id="chap1SignoffName"></p>
+              </div>
+            </div>
+            <div class="memory-slip">
+              <p class="memory-slip-label" id="chap1SlipLabel"></p>
+              <p id="chap1SlipText"></p>
+            </div>
+            <a href="#chapter-father" class="chapter-next-link">Next Chapter → <span>Father</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <-- 1. Insert base Person details
+INSERT INTO PERSON (person_id, first_name, last_name, dob, nic, phone_number, address, postal_code)
+VALUES (1, 'Lasith', 'Eshan', '2000-01-01', '200012345678', '0771234567', 'Katubedda, Moratuwa', '10400');
+
+-- 2. Insert Staff Profile (required for ADMIN/STAFF user roles)
+INSERT INTO STAFF_PROFILE (person_id, staff_role, branch_id, department, salary)
+VALUES (1, 'ADMIN', 1, 'IT', Chapter 2: Father -->
+    <section class="story-chapter is-reverse" id="chapter-father" style="--chapter-accent:var(--father-accent);--chapter-tint:var(--father-tint);">
+      <div class="chapter-watermark">FATHER</div>
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-numeral-line"><span>02</span><span class="rule"></span></div>
+          <h2 class="chapter-title"><span id="chap2Title">Chapter Two — Father</span> <em id="chap2Subtitle">My Quiet Anchor</em></h2>
+          <div class="chapter-meta"><span id="chap2Date">Steady hands, steady heart</span><span>·</span><span>Chapter 2 of 4</span></div>
+        </div>
+        <div class="chapter-grid">
+          <div class="chapter-media-col">
+            <div class="chapter-hero-frame" id="chap2HeroFrame" role="button" tabindex="0">
+              <div class="chapter-hero-img-wrap"><img id="chap2MainPhoto" src="" alt=""/></div>
+              <div class="chapter-hero-caption"><span class="script" id="chap2MainCaption"></span><span class="date" id="chap2MainDate"></span></div>
+            </div>
+            <div class="chapter-mini-gallery" id="chap2MiniGallery"></div>
+          </div>
+          <div class="chapter-letter-col">
+            <div class="letter-sheet">
+              <div class="letter-opening-quote" id="chap2OpeningQuote"></div>
+              <div class="letter-body-wrap">
+                <div class="letter-body" id="chap2LetterBody"></div>
+              </div>
+              <button class="wax-seal-btn" id="chap2SealBtn" aria-label="Read the full letter">Read the full letter</button>
+              <div class="letter-seal-fade"></div>
+              <div class="letter-signoff">
+                <p class="letter-signoff-closing" id="chap2SignoffClosing"></p>
+                <p class="letter-signoff-name" id="chap2SignoffName"></p>
+              </div>
+            </div>
+            <div class="memory-slip">
+              <p class="memory-slip-label" id="chap2SlipLabel"></p>
+              <p id="chap2SlipText"></p>
+            </div>
+            <a href="#chapter-sister" class="chapter-next-link">Next Chapter → <span>Sister</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <-- 1. Insert base Person details
+INSERT INTO PERSON (person_id, first_name, last_name, dob, nic, phone_number, address, postal_code)
+VALUES (1, 'Lasith', 'Eshan', '2000-01-01', '200012345678', '0771234567', 'Katubedda, Moratuwa', '10400');
+
+-- 2. Insert Staff Profile (required for ADMIN/STAFF user roles)
+INSERT INTO STAFF_PROFILE (person_id, staff_role, branch_id, department, salary)
+VALUES (1, 'ADMIN', 1, 'IT', Chapter 3: Sister -->
+    <section class="story-chapter" id="chapter-sister" style="--chapter-accent:var(--sister-accent);--chapter-tint:var(--sister-tint);">
+      <div class="chapter-watermark">SISTER</div>
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-numeral-line"><span>03</span><span class="rule"></span></div>
+          <h2 class="chapter-title"><span id="chap3Title">Chapter Three — Sister</span> <em id="chap3Subtitle">My First Friend</em></h2>
+          <div class="chapter-meta"><span id="chap3Date">Partner in crime</span><span>·</span><span>Chapter 3 of 4</span></div>
+        </div>
+        <div class="chapter-grid">
+          <div class="chapter-media-col">
+            <div class="chapter-hero-frame" id="chap3HeroFrame" role="button" tabindex="0">
+              <div class="chapter-hero-img-wrap"><img id="chap3MainPhoto" src="" alt=""/></div>
+              <div class="chapter-hero-caption"><span class="script" id="chap3MainCaption"></span><span class="date" id="chap3MainDate"></span></div>
+            </div>
+            <div class="chapter-mini-gallery" id="chap3MiniGallery"></div>
+          </div>
+          <div class="chapter-letter-col">
+            <div class="letter-sheet">
+              <div class="letter-opening-quote" id="chap3OpeningQuote"></div>
+              <div class="letter-body-wrap">
+                <div class="letter-body" id="chap3LetterBody"></div>
+              </div>
+              <button class="wax-seal-btn" id="chap3SealBtn" aria-label="Read the full letter">Read the full letter</button>
+              <div class="letter-seal-fade"></div>
+              <div class="letter-signoff">
+                <p class="letter-signoff-closing" id="chap3SignoffClosing"></p>
+                <p class="letter-signoff-name" id="chap3SignoffName"></p>
+              </div>
+            </div>
+            <div class="memory-slip">
+              <p class="memory-slip-label" id="chap3SlipLabel"></p>
+              <p id="chap3SlipText"></p>
+            </div>
+            <a href="#chapter-brother" class="chapter-next-link">Next Chapter → <span>Brother</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <-- 1. Insert base Person details
+INSERT INTO PERSON (person_id, first_name, last_name, dob, nic, phone_number, address, postal_code)
+VALUES (1, 'Lasith', 'Eshan', '2000-01-01', '200012345678', '0771234567', 'Katubedda, Moratuwa', '10400');
+
+-- 2. Insert Staff Profile (required for ADMIN/STAFF user roles)
+INSERT INTO STAFF_PROFILE (person_id, staff_role, branch_id, department, salary)
+VALUES (1, 'ADMIN', 1, 'IT', Chapter 4: Brother -->
+    <section class="story-chapter is-reverse" id="chapter-brother" style="--chapter-accent:var(--brother-accent);--chapter-tint:var(--brother-tint);">
+      <div class="chapter-watermark">BROTHER</div>
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-numeral-line"><span>04</span><span class="rule"></span></div>
+          <h2 class="chapter-title"><span id="chap4Title">Chapter Four — Brother</span> <em id="chap4Subtitle">My Protector</em></h2>
+          <div class="chapter-meta"><span id="chap4Date">Side by side, always</span><span>·</span><span>Chapter 4 of 4</span></div>
+        </div>
+        <div class="chapter-grid">
+          <div class="chapter-media-col">
+            <div class="chapter-hero-frame" id="chap4HeroFrame" role="button" tabindex="0">
+              <div class="chapter-hero-img-wrap"><img id="chap4MainPhoto" src="" alt=""/></div>
+              <div class="chapter-hero-caption"><span class="script" id="chap4MainCaption"></span><span class="date" id="chap4MainDate"></span></div>
+            </div>
+            <div class="chapter-mini-gallery" id="chap4MiniGallery"></div>
+          </div>
+          <div class="chapter-letter-col">
+            <div class="letter-sheet">
+              <div class="letter-opening-quote" id="chap4OpeningQuote"></div>
+              <div class="letter-body-wrap">
+                <div class="letter-body" id="chap4LetterBody"></div>
+              </div>
+              <button class="wax-seal-btn" id="chap4SealBtn" aria-label="Read the full letter">Read the full letter</button>
+              <div class="letter-seal-fade"></div>
+              <div class="letter-signoff">
+                <p class="letter-signoff-closing" id="chap4SignoffClosing"></p>
+                <p class="letter-signoff-name" id="chap4SignoffName"></p>
+              </div>
+            </div>
+            <div class="memory-slip">
+              <p class="memory-slip-label" id="chap4SlipLabel"></p>
+              <p id="chap4SlipText"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
