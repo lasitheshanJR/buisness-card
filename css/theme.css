@@ -1,0 +1,368 @@
+/* ==========================================================================
+   HEIRLOOM BIRTHDAY STORY — DESIGN TOKENS & BASE THEME
+   Warm linen paper, espresso ink, golden-hour terracotta & champagne gold.
+   ========================================================================== */
+
+:root {
+  /* Palette */
+  --bg-paper: #faf6f0;
+  --bg-cream: #f4ede3;
+  --bg-blush: #efe3d8;
+  --bg-card: #fffdf9;
+  --bg-night: #1c1614;
+  --bg-night-soft: #261e1b;
+
+  --ink: #231c18;
+  --ink-soft: #4e423b;
+  --ink-muted: #7a6b61;
+  --ink-faint: rgba(35, 28, 24, 0.42);
+  --ink-on-dark: #faf3ea;
+  --ink-on-dark-muted: rgba(250, 243, 234, 0.72);
+
+  /* Family Chapter Accents */
+  --accent: #b25d47;          /* Warm terracotta / heirloom rose */
+  --accent-soft: #d99b84;
+  --gold: #c89d54;            /* Candlelight champagne gold */
+  --gold-soft: #ead4a6;
+  --mom-accent: #b96e67;      /* Soft dried rose */
+  --mom-tint: #f8efec;
+  --father-accent: #4c5d63;   /* Deep slate sage */
+  --father-tint: #eef1f1;
+  --sister-accent: #b57b5a;   /* Honey apricot */
+  --sister-tint: #f9f1ea;
+  --brother-accent: #5e6b54;  /* Warm olive moss */
+  --brother-tint: #f0f3ec;
+
+  /* Lines & Shadows */
+  --line: rgba(35, 28, 24, 0.12);
+  --line-strong: rgba(35, 28, 24, 0.22);
+  --line-light: rgba(250, 243, 234, 0.16);
+  --shadow-soft: 0 18px 45px -20px rgba(35, 22, 14, 0.18);
+  --shadow-polaroid: 0 16px 34px -14px rgba(35, 22, 14, 0.22), 0 2px 6px rgba(35, 22, 14, 0.06);
+  --shadow-card: 0 10px 30px -12px rgba(35, 22, 14, 0.12);
+  --shadow-glow: 0 0 40px rgba(200, 157, 84, 0.32);
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Lora", "Cormorant Garamond", Georgia, serif;
+  --font-ui: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-script: "Caveat", "Brush Script MT", cursive;
+
+  /* Layout */
+  --container-max: 1180px;
+  --container-narrow: 780px;
+  --gutter: clamp(18px, 4vw, 40px);
+  --section-space: clamp(72px, 10vw, 136px);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(16px, 1.1vw, 18px);
+  line-height: 1.72;
+  color: var(--ink);
+  background-color: var(--bg-paper);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle warm analog paper grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.032;
+  background-image: radial-gradient(rgba(35, 28, 24, 0.75) 0.55px, transparent 0.55px);
+  background-size: 3px 3px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container-max));
+  margin-inline: auto;
+}
+
+.container-narrow {
+  width: min(100% - 2 * var(--gutter), var(--container-narrow));
+  margin-inline: auto;
+}
+
+/* Eyebrow / Editorial Meta Label */
+.eyebrow {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.eyebrow.left::after {
+  display: none;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 0.35s var(--ease-editorial), background-color 0.3s var(--ease-soft), border-color 0.3s var(--ease-soft), box-shadow 0.3s var(--ease-soft), color 0.3s var(--ease-soft);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--ink-on-dark);
+  box-shadow: 0 12px 28px -12px rgba(35, 28, 24, 0.45);
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  box-shadow: 0 14px 32px -12px rgba(178, 93, 71, 0.5);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #d7ae67, #b7853b);
+  color: #1c1614;
+  box-shadow: 0 12px 30px -10px rgba(200, 157, 84, 0.55);
+}
+
+.btn-gold:hover {
+  box-shadow: 0 16px 38px -10px rgba(200, 157, 84, 0.72);
+}
+
+.btn-outline {
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  background: rgba(255, 253, 249, 0.65);
+  backdrop-filter: blur(8px);
+}
+
+.btn-outline:hover {
+  border-color: var(--ink);
+  background: var(--bg-card);
+}
+
+.btn-outline-light {
+  border: 1px solid rgba(250, 243, 234, 0.42);
+  color: var(--ink-on-dark);
+  background: rgba(28, 22, 20, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.btn-outline-light:hover {
+  border-color: var(--ink-on-dark);
+  background: rgba(250, 243, 234, 0.14);
+}
+
+/* Ornamental divider */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--gold);
+  margin: 28px auto;
+  font-size: 14px;
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+  content: "";
+  width: min(120px, 20vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong));
+}
+
+.ornament-divider::after {
+  background: linear-gradient(90deg, var(--line-strong), transparent);
+}
+
+/* Graceful Reveal on Scroll */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s var(--ease-editorial), transform 0.9s var(--ease-editorial);
+}
+
+[data-reveal="left"] {
+  transform: translateX(-28px);
+}
+
+[data-reveal="right"] {
+  transform: translateX(28px);
+}
+
+[data-reveal="scale"] {
+  transform: scale(0.95) translateY(16px);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+[data-reveal-delay="1"] { transition-delay: 0.08s; }
+[data-reveal-delay="2"] { transition-delay: 0.16s; }
+[data-reveal-delay="3"] { transition-delay: 0.24s; }
+[data-reveal-delay="4"] { transition-delay: 0.32s; }
+
+/* Handwritten margin / signature */
+.script {
+  font-family: var(--font-script);
+  line-height: 1.15;
+}
+
+/* Toast notification */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--bg-night);
+  color: var(--ink-on-dark);
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(250, 243, 234, 0.12);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.35s var(--ease-editorial), transform 0.35s var(--ease-editorial);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Graceful fallback if a user photo path is missing */
+.photo-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  background: linear-gradient(145deg, #efe4d6, #e5d2bf);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  color: var(--ink-muted);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.photo-fallback svg {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 10px;
+  opacity: 0.5;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
