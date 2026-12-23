@@ -226,4 +226,5 @@ export function initMain(STORY) {
         document.body.style.overflow = '';
       }
     });
-  }
+  };
+}
