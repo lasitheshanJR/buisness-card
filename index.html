@@ -292,3 +292,240 @@ VALUES (1, 'ADMIN', 1, 'IT', Chapter 4: Brother -->
       </div>
     </section>
   </section>
+
+  <-- 1. Insert base Person details
+INSERT INTO PERSON (person_id, first_name, last_name, dob, nic, phone_number, address, postal_code)
+VALUES (1, 'Lasith', 'Eshan', '2000-01-01', '200012345678', '0771234567', 'Katubedda, Moratuwa', '10400');
+
+-- 2. Insert Staff Profile (required for ADMIN/STAFF user roles)
+INSERT INTO STAFF_PROFILE (person_id, staff_role, branch_id, department, salary)
+VALUES (1, 'ADMIN', 1, 'IT', Timeline -->
+  <section class="timeline-section" id="timeline">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Through the <em>Years</em></h2>
+        <p class="section-desc">Moments that built us — from the beginning to this birthday.</p>
+      </div>
+      <div class="timeline-list" id="timelineList"></div>
+    </div>
+  </section>
+
+  <-- 1. Insert base Person details
+INSERT INTO PERSON (person_id, first_name, last_name, dob, nic, phone_number, address, postal_code)
+VALUES (1, 'Lasith', 'Eshan', '2000-01-01', '200012345678', '0771234567', 'Katubedda, Moratuwa', '10400');
+
+-- 2. Insert Staff Profile (required for ADMIN/STAFF user roles)
+INSERT INTO STAFF_PROFILE (person_id, staff_role, branch_id, department, salary)
+VALUES (1, 'ADMIN', 1, 'IT', Memory Album -->
+  <section class="album-section" id="album">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Memory <em>Album</em></h2>
+        <p class="section-desc">Many photos, one family. Filter by chapter or view them all.</p>
+      </div>
+      <div class="album-toolbar">
+        <div class="filter-pills" id="filterPills">
+          <button class="filter-pill is-active" data-filter="all">All</button>
+          <button class="filter-pill" data-filter="mom">Mom</button>
+          <button class="filter-pill" data-filter="father">Father</button>
+          <button class="filter-pill" data-filter="sister">Sister</button>
+          <button class="filter-pill" data-filter="brother">Brother</button>
+          <button class="filter-pill" data-filter="family">Family</button>
+        </div>
+        <div class="album-controls">
+          <div class="view-toggle">
+            <button class="view-toggle-btn is-active" data-view="grid">Grid</button>
+            <button class="view-toggle-btn" data-view="polaroid">Polaroid</button>
+          </div>
+          <label class="add-photo-label" for="addPhotoInput">+ Add Photos</label>
+          <input type="file" id="addPhotoInput" multiple accept="image/*" hidden/>
+        </div>
+      </div>
+      <div class="album-dropzone" id="albumDropzone">
+        <p>Drag & drop more photos here, or click “+ Add Photos”</p>
+      </div>
+      <div class="album-grid" id="albumGrid"></div>
+      <div class="album-empty" id="albumEmpty" style="display:none;">No photos match this filter.</div>
+    </div>
+  </section>
+
+  <-- 1. Insert base Person details
+INSERT INTO PERSON (person_id, first_name, last_name, dob, nic, phone_number, address, postal_code)
+VALUES (1, 'Lasith', 'Eshan', '2000-01-01', '200012345678', '0771234567', 'Katubedda, Moratuwa', '10400');
+
+-- 2. Insert Staff Profile (required for ADMIN/STAFF user roles)
+INSERT INTO STAFF_PROFILE (person_id, staff_role, branch_id, department, salary)
+VALUES (1, 'ADMIN', 1, 'IT', Wish Wall -->
+  <section class="wishes-section" id="wishes">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Family <em>Wishes</em></h2>
+        <p class="section-desc">Component-wise wishes from each heart — and a place for yours.</p>
+      </div>
+      <div class="wishes-grid" id="wishesGrid"></div>
+      <div class="wish-composer">
+        <h3>Add Your Own Wish</h3>
+        <p>Share a memory, a thank-you, or a birthday hope. It will appear on the wall.</p>
+        <form id="wishForm" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Your Name</label>
+              <input type="text" id="wishAuthor" placeholder="e.g. Aunt Sarah" required/>
+            </div>
+            <div class="form-field">
+              <label>Relation</label>
+              <input type="text" id="wishRelation" placeholder="e.g. Aunt" required/>
+            </div>
+          </div>
+          <div class="form-field" style="grid-column:1/-1;">
+            <label>Your Wish</label>
+            <textarea id="wishText" placeholder="Write something heartfelt..." required></textarea>
+          </div>
+          <div class="composer-actions">
+            <button type="submit" class="btn btn-gold">Add to Wall</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <-- 1. Insert base Person details
+INSERT INTO PERSON (person_id, first_name, last_name, dob, nic, phone_number, address, postal_code)
+VALUES (1, 'Lasith', 'Eshan', '2000-01-01', '200012345678', '0771234567', 'Katubedda, Moratuwa', '10400');
+
+-- 2. Insert Staff Profile (required for ADMIN/STAFF user roles)
+INSERT INTO STAFF_PROFILE (person_id, staff_role, branch_id, department, salary)
+VALUES (1, 'ADMIN', 1, 'IT', Candle Finale -->
+  <section class="candle-section" id="candle">
+    <canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+    <div class="candle-inner">
+      <div class="eyebrow" id="candleEyebrow"></div>
+      <h1 class="candle-title" id="candleTitle"></h1>
+      <p class="candle-subtitle" id="candleSubtitle"></p>
+      <p class="candle-hint" id="candleHint"></p>
+      <div class="cake-stage" id="cakeStage">
+        <div class="cake-glow" id="cakeGlow"></div>
+        <div class="candles-row" id="candlesRow"></div>
+        <div class="cake-tier-top"></div>
+        <div class="cake-tier-bottom"></div>
+        <div class="cake-ribbon"></div>
+        <div class="cake-plate"></div>
+      </div>
+      <div class="final-blessing" id="finalBlessing">
+        <div class="final-blessing-card">
+          <p id="finalBlessingText"></p>
+          <p class="final-blessing-sign" id="finalBlessingSign"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <-- 1. Insert base Person details
+INSERT INTO PERSON (person_id, first_name, last_name, dob, nic, phone_number, address, postal_code)
+VALUES (1, 'Lasith', 'Eshan', '2000-01-01', '200012345678', '0771234567', 'Katubedda, Moratuwa', '10400');
+
+-- 2. Insert Staff Profile (required for ADMIN/STAFF user roles)
+INSERT INTO STAFF_PROFILE (person_id, staff_role, branch_id, department, salary)
+VALUES (1, 'ADMIN', 1, 'IT', Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p><span id="footerName"></span> · A birthday story made with love</p>
+      <p style="margin-top:6px;opacity:0.7;">Mom · Father · Sister · Brother · Forever family</p>
+    </div>
+  </footer>
+
+  <-- 1. Insert base Person details
+INSERT INTO PERSON (person_id, first_name, last_name, dob, nic, phone_number, address, postal_code)
+VALUES (1, 'Lasith', 'Eshan', '2000-01-01', '200012345678', '0771234567', 'Katubedda, Moratuwa', '10400');
+
+-- 2. Insert Staff Profile (required for ADMIN/STAFF user roles)
+INSERT INTO STAFF_PROFILE (person_id, staff_role, branch_id, department, salary)
+VALUES (1, 'ADMIN', 1, 'IT', Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <-- 1. Insert base Person details
+INSERT INTO PERSON (person_id, first_name, last_name, dob, nic, phone_number, address, postal_code)
+VALUES (1, 'Lasith', 'Eshan', '2000-01-01', '200012345678', '0771234567', 'Katubedda, Moratuwa', '10400');
+
+-- 2. Insert Staff Profile (required for ADMIN/STAFF user roles)
+INSERT INTO STAFF_PROFILE (person_id, staff_role, branch_id, department, salary)
+VALUES (1, 'ADMIN', 1, 'IT', Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <button class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lightboxImg" src="" alt=""/>
+      <div class="lightbox-caption">
+        <div class="tag" id="lightboxTag"></div>
+        <div class="title" id="lightboxTitle"></div>
+        <div class="count" id="lightboxCount"></div>
+      </div>
+    </div>
+    <button class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Next">›</button>
+  </div>
+
+  <-- 1. Insert base Person details
+INSERT INTO PERSON (person_id, first_name, last_name, dob, nic, phone_number, address, postal_code)
+VALUES (1, 'Lasith', 'Eshan', '2000-01-01', '200012345678', '0771234567', 'Katubedda, Moratuwa', '10400');
+
+-- 2. Insert Staff Profile (required for ADMIN/STAFF user roles)
+INSERT INTO STAFF_PROFILE (person_id, staff_role, branch_id, department, salary)
+VALUES (1, 'ADMIN', 1, 'IT', Customize Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="drawer" id="customizeDrawer">
+    <div class="drawer-header">
+      <h2>Personalize Story</h2>
+      <button class="drawer-close" id="drawerClose" aria-label="Close">✕</button>
+    </div>
+    <div class="drawer-tabs">
+      <button class="drawer-tab is-active" data-tab="names">Names & Dates</button>
+      <button class="drawer-tab" data-tab="wishes">Edit Wishes</button>
+      <button class="drawer-tab" data-tab="export">Export</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-tab-panel is-active" id="panelNames">
+        <div class="drawer-note">Edit the birthday person and family names. Changes reflect across the story.</div>
+        <div class="form-field">
+          <label>Birthday Person</label>
+          <input type="text" id="editBirthdayName" placeholder="e.g. Mom"/>
+        </div>
+        <div class="form-field">
+          <label>Birth Date</label>
+          <input type="text" id="editBirthDate" placeholder="e.g. January 1"/>
+        </div>
+        <div class="form-field">
+          <label>Tagline</label>
+          <input type="text" id="editTagline" placeholder="e.g. The first love, the forever home."/>
+        </div>
+      </div>
+      <div class="drawer-tab-panel" id="panelWishes">
+        <div class="drawer-note">Edit each family member's wish text.</div>
+        <div id="wishEditList"></div>
+      </div>
+      <div class="drawer-tab-panel" id="panelExport">
+        <div class="drawer-note">Download your customized story.js to save changes.</div>
+        <button class="btn btn-primary" id="exportStoryBtn" style="width:100%;">Download story.js</button>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button class="btn btn-outline" id="drawerCancel">Cancel</button>
+      <button class="btn btn-gold" id="drawerSave">Save Changes</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import STORY from './js/data/story.js';
+    import { initMain } from './js/components/main.js';
+    import { initAlbum } from './js/components/album.js';
+    import { initCandle } from './js/components/candle.js';
+    import { initWishes } from './js/components/wishes.js';
+    import { initCustomize } from './js/components/customize.js';
+
+    initMain(STORY);
+    initAlbum(STORY);
+    initCandle(STORY);
+    initWishes(STORY);
+    initCustomize(STORY);
+  </script>
+</body>
+</html>
