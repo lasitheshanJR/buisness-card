@@ -2011,6 +2011,448 @@
   font-size: 11px;
 }
 
+/* --------------------------------------------------------------------------
+   11. NAVBAR AUTH PILL, PRIVATE GIFT VAULT & DEMO MODAL
+   -------------------------------------------------------------------------- */
+.demo-chip {
+  font-family: var(--font-ui);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(200, 157, 84, 0.22);
+  color: var(--gold-soft);
+  border: 1px solid rgba(200, 157, 84, 0.4);
+}
+
+.site-nav.is-scrolled .demo-chip {
+  color: var(--accent);
+  background: rgba(178, 93, 71, 0.1);
+  border-color: rgba(178, 93, 71, 0.25);
+}
+
+.nav-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(250, 243, 234, 0.12);
+  border: 1px solid rgba(250, 243, 234, 0.22);
+}
+
+.site-nav.is-scrolled .nav-user-pill {
+  background: var(--bg-cream);
+  border-color: var(--line);
+}
+
+.nav-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.nav-avatar-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-user-name {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-role-badge {
+  font-family: var(--font-ui);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.nav-role-badge.is-bday {
+  background: var(--gold);
+  color: #1c1614;
+}
+
+.nav-role-badge.is-admin {
+  background: var(--accent);
+  color: #fffaf5;
+}
+
+.nav-signout-btn {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 9px;
+  border-radius: var(--radius-pill);
+  opacity: 0.72;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+
+.nav-signout-btn:hover {
+  opacity: 1;
+  background: rgba(178, 93, 71, 0.16);
+}
+
+.album-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 34px;
+}
+
+/* Secret Gift Vault */
+.vault-section {
+  padding: var(--section-space) 0;
+  background: radial-gradient(ellipse 80% 55% at 50% 0%, #2d221d 0%, #1c1614 75%);
+  color: var(--ink-on-dark);
+  border-top: 1px solid rgba(250, 243, 234, 0.1);
+}
+
+.vault-section .eyebrow {
+  color: var(--gold-soft);
+}
+
+.vault-section .section-title {
+  color: #fffaf2;
+}
+
+.vault-section .section-title em {
+  color: var(--gold-soft);
+}
+
+.vault-section .section-desc {
+  color: var(--ink-on-dark-muted);
+}
+
+.vault-status-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+  margin-bottom: 34px;
+  border: 1px solid rgba(250, 243, 234, 0.14);
+  background: rgba(255, 250, 242, 0.05);
+}
+
+.vault-status-banner.is-unlocked {
+  border-color: rgba(200, 157, 84, 0.55);
+  background: rgba(200, 157, 84, 0.12);
+}
+
+.vault-status-banner h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  margin: 0 0 2px;
+  color: #fffaf2;
+}
+
+.vault-status-banner p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-on-dark-muted);
+}
+
+.vault-status-icon {
+  font-size: 28px;
+}
+
+.gifts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 48px;
+}
+
+@media (max-width: 900px) {
+  .gifts-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 580px) {
+  .gifts-grid { grid-template-columns: 1fr; }
+}
+
+.gift-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  padding: 28px 24px;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-editorial), box-shadow 0.35s;
+}
+
+.gift-card.is-locked-teaser,
+.gift-card.is-sealed-for-bday {
+  background: linear-gradient(155deg, rgba(255, 248, 238, 0.09), rgba(255, 248, 238, 0.03));
+  border: 1px solid rgba(234, 212, 166, 0.28);
+  text-align: center;
+  align-items: center;
+}
+
+.gift-card.is-unwrapped {
+  background: var(--bg-card);
+  color: var(--ink);
+  justify-content: flex-start;
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.45);
+}
+
+.gift-card.is-unwrapped h3 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  margin: 10px 0 8px;
+  line-height: 1.15;
+}
+
+.gift-card.is-unwrapped p {
+  font-size: 15px;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+}
+
+.gift-ribbon-tag {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.gift-link-btn {
+  margin-top: auto;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.gift-ribbon-vertical {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 12px;
+  transform: translateX(-50%);
+  background: rgba(200, 157, 84, 0.16);
+  pointer-events: none;
+}
+
+.gift-ribbon-horizontal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 12px;
+  transform: translateY(-50%);
+  background: rgba(200, 157, 84, 0.16);
+  pointer-events: none;
+}
+
+.gift-lock-badge,
+.gift-wax-seal {
+  position: relative;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(28, 22, 20, 0.85);
+  border: 1px solid rgba(234, 212, 166, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin: 0 auto 14px;
+}
+
+.gift-teaser-label,
+.gift-from-teaser {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--ink-on-dark-muted);
+}
+
+.gift-teaser-from {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--gold-soft);
+}
+
+.gift-box-closed {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.vault-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 34px;
+  border-radius: var(--radius-md);
+  border: 1px dashed rgba(250, 243, 234, 0.22);
+  color: var(--ink-on-dark-muted);
+}
+
+.gift-drop-box {
+  max-width: 680px;
+  margin: 0 auto;
+  background: rgba(255, 250, 242, 0.05);
+  border: 1px solid rgba(250, 243, 234, 0.16);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 4vw, 38px);
+}
+
+.gift-drop-box h3 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 500;
+  margin: 0 0 6px;
+  text-align: center;
+  color: #fffaf2;
+}
+
+.gift-drop-box > p {
+  text-align: center;
+  color: var(--ink-on-dark-muted);
+  font-size: 14.5px;
+  margin: 0 0 22px;
+}
+
+.gift-drop-box .form-field label {
+  color: rgba(250, 243, 234, 0.72);
+}
+
+.gift-drop-box .form-field input,
+.gift-drop-box .form-field textarea {
+  background: rgba(28, 22, 20, 0.75);
+  border-color: rgba(250, 243, 234, 0.22);
+  color: var(--ink-on-dark);
+}
+
+/* Demo Sign-In Modal */
+.demo-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1150;
+  background: rgba(20, 15, 13, 0.68);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.demo-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.demo-modal-card {
+  position: relative;
+  width: min(460px, 100%);
+  background: var(--bg-paper);
+  color: var(--ink);
+  border-radius: var(--radius-lg);
+  padding: 30px 28px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.demo-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.demo-modal-card h3 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  margin: 10px 0 8px;
+}
+
+.demo-modal-card > p {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+}
+
+.demo-role-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.demo-role-btn {
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.demo-role-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.demo-role-btn strong {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.demo-role-btn span {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
 /* ==========================================================================
    SIMPLE COMPONENT EXTENSIONS — Gift cards
    ========================================================================== */

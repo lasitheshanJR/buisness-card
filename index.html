@@ -2,47 +2,79 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Birthday — <span id="pageTitle">Father</span></title>
-  <meta name="description" content="A simple birthday tribute for one special person."/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday</title>
+  <meta name="description" content="A family & crew birthday celebration with wishes, photo gallery, and a private gift vault." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/theme.css"/>
-  <link rel="stylesheet" href="css/components.css"/>
-  <style>
-    body { font-family: var(--font-body); }
-    .comp-container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
-    .comp-section { margin-bottom: 60px; }
-    .eyebrow { font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; display: block; }
-    h2 { font-family: var(--font-display); font-size: clamp(32px, 5vw, 48px); font-weight: 500; margin: 0 0 16px; line-height: 1.2; }
-    p { color: var(--ink-soft); line-height: 1.7; margin: 0 0 16px; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/components.css" />
 </head>
 <body>
 
   <div id="cmp-nav"></div>
-  <div id="cmp-hero"></div>
-  <div id="cmp-album" class="comp-section"></div>
-  <div id="cmp-memory" class="comp-section"></div>
-  <div id="cmp-wishes" class="comp-section"></div>
-  <div id="cmp-gifts" class="comp-section"></div>
+  <main>
+    <div id="cmp-hero"></div>
+    <div id="cmp-wishes"></div>
+    <div id="cmp-album"></div>
+    <div id="cmp-gifts"></div>
+  </main>
+
+  <footer class="site-footer">
+    Made with love by the Family Crew · Only today's Birthday Person can unlock the Gift Vault.
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
 
   <script type="module">
-    import { PERSON } from './js/data/person.js';
+    import { initStore, subscribe, signInWithGoogle } from './js/services/store.js';
     import { renderNav } from './js/components/nav.js';
     import { renderHero } from './js/components/hero.js';
-    import { renderAlbum } from './js/components/album.js';
-    import { renderMemory } from './js/components/memory.js';
     import { renderWishes } from './js/components/wishes.js';
+    import { renderAlbum } from './js/components/album.js';
     import { renderGifts } from './js/components/gifts.js';
+    import { renderModals, openAdminDrawer, openDemoSignInModal } from './js/components/admin.js';
 
-    renderNav();
-    renderHero(PERSON);
-    renderAlbum(PERSON);
-    renderMemory(PERSON);
-    renderWishes(PERSON);
-    renderGifts(PERSON);
+    function showToast(msg) {
+      const box = document.getElementById('toastContainer');
+      if (!box) return;
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      box.appendChild(el);
+      requestAnimationFrame(() => el.classList.add('show'));
+      setTimeout(() => {
+        el.classList.remove('show');
+        setTimeout(() => el.remove(), 350);
+      }, 2800);
+    }
+
+    function handleRequireSignIn(state) {
+      if (state.mode === 'demo') {
+        openDemoSignInModal();
+      } else {
+        signInWithGoogle().catch((err) => alert(err.message));
+      }
+    }
+
+    subscribe((state) => {
+      if (!state.ready) return;
+      const ctx = {
+        onRequireSignIn: () => handleRequireSignIn(state),
+        onOpenSignInModal: openDemoSignInModal,
+        onOpenAdmin: openAdminDrawer,
+        onToast: showToast,
+      };
+      renderNav(state, ctx);
+      renderHero(state);
+      renderWishes(state, ctx);
+      renderAlbum(state, ctx);
+      renderGifts(state, ctx);
+      renderModals(state, ctx);
+    });
+
+    initStore();
   </script>
 </body>
 </html>
