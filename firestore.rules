@@ -1,0 +1,302 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: config
+    // Document ID: celebration (single configuration document)
+    // Fields:
+    //   - birthdayName: string (required, 1..80 chars)
+    //   - birthdayEmail: string (required, lowercase email, 3..254 chars)
+    //   - birthdayDate: string (required, 1..60 chars)
+    //   - role: string (required, 1..120 chars)
+    //   - tagline: string (required, 0..500 chars)
+    //   - heroPhoto: string (required, 0..1000000 chars - URL or data URI)
+    //   - adminEmails: list<string> (required, 1..20 lowercase email strings)
+    //   - updatedAt: timestamp (required, must equal request.time)
+    //   - updatedBy: string (required, 0..254 chars)
+    //
+    // Collection: wishes
+    // Document ID: {wishId} (auto-generated)
+    // Fields:
+    //   - from: string (required, 1..80 chars)
+    //   - relation: string (required, 1..40 chars)
+    //   - text: string (required, 1..1500 chars)
+    //   - authorEmail: string (required, immutable, matches auth email, <= 254 chars)
+    //   - authorUid: string (required, immutable, matches auth.uid, 1..128 chars)
+    //   - createdAt: timestamp (required, immutable, must equal request.time on create)
+    //
+    // Collection: gallery
+    // Document ID: {photoId} (auto-generated)
+    // Fields:
+    //   - src: string (required, 1..1000000 chars - URL or data URI)
+    //   - caption: string (required, 0..160 chars)
+    //   - date: string (required, 0..40 chars)
+    //   - uploadedBy: string (required, 1..80 chars)
+    //   - authorUid: string (required, immutable, matches auth.uid, 1..128 chars)
+    //   - createdAt: timestamp (required, immutable, must equal request.time on create)
+    //
+    // Collection: gifts (STRICTLY PRIVATE TO THE BIRTHDAY PERSON)
+    // Document ID: {giftId}
+    // Fields:
+    //   - title: string (required, 1..120 chars)
+    //   - description: string (required, 1..1500 chars)
+    //   - fromName: string (required, 1..80 chars)
+    //   - link: string (required, 0..500 chars)
+    //   - unwrapped: bool (required, false on create; only field updatable by birthday person)
+    //   - senderUid: string (required, immutable, matches auth.uid, 1..128 chars)
+    //   - senderEmail: string (required, immutable, matches auth email, <= 254 chars)
+    //   - createdAt: timestamp (required, immutable, must equal request.time on create)
+    //
+    // Collection: giftTeasers (public metadata-only teasers; no secret gift details)
+    // Document ID: {giftId}
+    // Fields:
+    //   - fromName: string (required, 1..80 chars)
+    //   - wrappedLabel: string (required, 1..60 chars)
+    //   - senderUid: string (required, immutable, matches auth.uid, 1..128 chars)
+    //   - createdAt: timestamp (required, immutable, must equal request.time on create)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isAuthenticated() &&
+             request.auth.token.email_verified == true &&
+             'email' in request.auth.token &&
+             request.auth.token.email is string &&
+             request.auth.token.email.size() > 0;
+    }
+
+    function isDocAuthor(uidField) {
+      return isVerifiedUser() && request.auth.uid == uidField;
+    }
+
+    function configExists() {
+      return exists(/databases/$(database)/documents/config/celebration);
+    }
+
+    function getCelebrationConfig() {
+      return get(/databases/$(database)/documents/config/celebration).data;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() &&
+             configExists() &&
+             getCelebrationConfig().adminEmails is list &&
+             request.auth.token.email.lower() in getCelebrationConfig().adminEmails;
+    }
+
+    function isBirthdayPerson() {
+      return isVerifiedUser() &&
+             configExists() &&
+             getCelebrationConfig().birthdayEmail is string &&
+             request.auth.token.email.lower() == getCelebrationConfig().birthdayEmail.lower();
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+             email.size() >= 3 &&
+             email.size() <= 254 &&
+             email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidCelebrationConfig(data) {
+      let allowedFields = [
+        'birthdayName', 'birthdayEmail', 'birthdayDate', 'role',
+        'tagline', 'heroPhoto', 'adminEmails', 'updatedAt', 'updatedBy'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(allowedFields) &&
+             isValidString(data.birthdayName, 1, 80) &&
+             isValidEmail(data.birthdayEmail) &&
+             data.birthdayEmail == data.birthdayEmail.lower() &&
+             isValidString(data.birthdayDate, 1, 60) &&
+             isValidString(data.role, 1, 120) &&
+             isValidString(data.tagline, 0, 500) &&
+             isValidString(data.heroPhoto, 0, 1000000) &&
+             data.adminEmails is list &&
+             data.adminEmails.size() >= 1 &&
+             data.adminEmails.size() <= 20 &&
+             data.updatedAt is timestamp &&
+             data.updatedAt == request.time &&
+             isValidString(data.updatedBy, 0, 254);
+    }
+
+    function isValidWish(data) {
+      let allowedFields = [
+        'from', 'relation', 'text', 'authorEmail', 'authorUid', 'createdAt'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(allowedFields) &&
+             isValidString(data.from, 1, 80) &&
+             isValidString(data.relation, 1, 40) &&
+             isValidString(data.text, 1, 1500) &&
+             isValidEmail(data.authorEmail) &&
+             isValidString(data.authorUid, 1, 128) &&
+             data.createdAt is timestamp;
+    }
+
+    function isValidGalleryPhoto(data) {
+      let allowedFields = [
+        'src', 'caption', 'date', 'uploadedBy', 'authorUid', 'createdAt'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(allowedFields) &&
+             isValidString(data.src, 1, 1000000) &&
+             isValidString(data.caption, 0, 160) &&
+             isValidString(data.date, 0, 40) &&
+             isValidString(data.uploadedBy, 1, 80) &&
+             isValidString(data.authorUid, 1, 128) &&
+             data.createdAt is timestamp;
+    }
+
+    function isValidGift(data) {
+      let allowedFields = [
+        'title', 'description', 'fromName', 'link',
+        'unwrapped', 'senderUid', 'senderEmail', 'createdAt'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(allowedFields) &&
+             isValidString(data.title, 1, 120) &&
+             isValidString(data.description, 1, 1500) &&
+             isValidString(data.fromName, 1, 80) &&
+             isValidString(data.link, 0, 500) &&
+             data.unwrapped is bool &&
+             isValidString(data.senderUid, 1, 128) &&
+             isValidEmail(data.senderEmail) &&
+             data.createdAt is timestamp;
+    }
+
+    function isValidGiftTeaser(data) {
+      let allowedFields = ['fromName', 'wrappedLabel', 'senderUid', 'createdAt'];
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(allowedFields) &&
+             isValidString(data.fromName, 1, 80) &&
+             isValidString(data.wrappedLabel, 1, 60) &&
+             isValidString(data.senderUid, 1, 128) &&
+             data.createdAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Celebration config: public read, admin-only update, verified bootstrap create, never delete
+    match /config/celebration {
+      allow read: if true;
+
+      allow create: if isVerifiedUser() &&
+                       isValidCelebrationConfig(request.resource.data) &&
+                       request.auth.token.email.lower() in request.resource.data.adminEmails;
+
+      allow update: if isVerifiedUser() &&
+                       resource.data.adminEmails is list &&
+                       request.auth.token.email.lower() in resource.data.adminEmails &&
+                       isValidCelebrationConfig(request.resource.data);
+
+      allow delete: if false;
+    }
+
+    // Birthday wishes: public read, verified create, author or admin update/delete
+    match /wishes/{wishId} {
+      allow read: if true;
+
+      allow create: if isVerifiedUser() &&
+                       isValidWish(request.resource.data) &&
+                       request.resource.data.authorUid == request.auth.uid &&
+                       request.resource.data.authorEmail == request.auth.token.email &&
+                       request.resource.data.createdAt == request.time;
+
+      allow update: if (isDocAuthor(resource.data.authorUid) || isAdmin()) &&
+                       isValidWish(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['authorUid', 'authorEmail', 'createdAt']);
+
+      allow delete: if isDocAuthor(resource.data.authorUid) || isAdmin();
+    }
+
+    // Memory gallery: public read, verified create, author or admin update/delete
+    match /gallery/{photoId} {
+      allow read: if true;
+
+      allow create: if isVerifiedUser() &&
+                       isValidGalleryPhoto(request.resource.data) &&
+                       request.resource.data.authorUid == request.auth.uid &&
+                       request.resource.data.createdAt == request.time;
+
+      allow update: if (isDocAuthor(resource.data.authorUid) || isAdmin()) &&
+                       isValidGalleryPhoto(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['authorUid', 'createdAt']);
+
+      allow delete: if isDocAuthor(resource.data.authorUid) || isAdmin();
+    }
+
+    // Secret gifts: STRICTLY PRIVATE to the assigned Birthday Person
+    // Not even the sender or an admin can read gift contents.
+    match /gifts/{giftId} {
+      allow read: if isBirthdayPerson();
+
+      allow create: if isVerifiedUser() &&
+                       isValidGift(request.resource.data) &&
+                       request.resource.data.senderUid == request.auth.uid &&
+                       request.resource.data.senderEmail == request.auth.token.email &&
+                       request.resource.data.unwrapped == false &&
+                       request.resource.data.createdAt == request.time;
+
+      allow update: if isBirthdayPerson() &&
+                       isValidGift(request.resource.data) &&
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['unwrapped']);
+
+      allow delete: if isDocAuthor(resource.data.senderUid) || isAdmin();
+    }
+
+    // Public gift teasers: metadata-only (no title, description, or link)
+    match /giftTeasers/{giftId} {
+      allow read: if true;
+
+      allow create: if isVerifiedUser() &&
+                       isValidGiftTeaser(request.resource.data) &&
+                       request.resource.data.senderUid == request.auth.uid &&
+                       request.resource.data.createdAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isDocAuthor(resource.data.senderUid) || isAdmin();
+    }
+
+    // Default deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

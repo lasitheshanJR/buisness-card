@@ -1,66 +1,79 @@
 /* ==========================================================================
-   BIRTHDAY PERSON — SINGLE PERSON DATA
-   Edit this file to change who the birthday is for.
+   DEFAULT STARTER DATA (Used on first load / Demo Mode)
+   When connected to Firebase, the Crew Admin assigns the Birthday Person
+   directly from the Admin Studio in the browser!
    ========================================================================== */
 
 export const PERSON = {
-  /* Basic details (like your INSERT INTO PERSON) */
   person_id: 1,
   first_name: "Lasith",
   last_name: "Eshan",
-  dob: "2000-01-01",
-  nic: "200012345678",
-  phone_number: "0771234567",
-  address: "Katubedda, Moratuwa",
-  postal_code: "10400",
+  display_name: "Father",
+  birthday_email: "father@familycrew.com", // Google email of the person who can unlock gifts
+  birthday_today: "23 December",
+  age: 52,
+  tagline: "The quiet strength who turned every ordinary day into home.",
 
-  /* Birthday display */
-  display_name: "Father",          /* shown on the site */
-  birthday_today: "23 December",   /* the day to celebrate */
-  age: 26,                         /* calculated or set manually */
-  tagline: "My hero. My father. My everything.",
-
-  /* Staff-style profile (like your STAFF_PROFILE insert) */
   profile: {
     role: "Father",
-    department: "Family",
+    department: "Family Crew",
     branch: "Home",
   },
 
-  /* Photos */
   hero_photo: "assets/photos/chapter-father.jpg",
-  profile_photo: "assets/photos/chapter-father.jpg",
 
-  /* Wishes from family */
+  /* Emotional starter wishes from Mom, Father/Family, Sister, Brother */
   wishes: [
-    { from: "Mother", text: "Happy Birthday to the love of my life and the best father to our children." },
-    { from: "Sister", text: "Dad, you're my first hero. Wishing you the happiest birthday!" },
-    { from: "Brother", text: "Happy Birthday Dad! Thank you for everything you do for us." },
-    { from: "Child", text: "I love you, Dad. Have the best day ever!" },
+    {
+      from: "Mom",
+      relation: "Wife",
+      text: "Happy Birthday to the love of my life. Thank you for every quiet morning, every steady hand, and the warmth you bring into our home every single day.",
+    },
+    {
+      from: "Sister",
+      relation: "Daughter",
+      text: "Dad, you were my first hero and you still are. Every time life felt too loud, your calm voice made everything feel safe again. Happy Birthday!",
+    },
+    {
+      from: "Brother",
+      relation: "Son",
+      text: "Happy Birthday Dad! Everything I know about kindness, patience, and standing tall, I learned just by watching you. Forever grateful for you.",
+    },
+    {
+      from: "The Whole Crew",
+      relation: "Family",
+      text: "Today belongs to you alone. No chores, no worries—just warm memories, laughter, and the secret gifts waiting for you below.",
+    },
   ],
 
-  /* Memories / timeline */
-  memories: [
-    { year: "2000", title: "Born", text: "Lasith Eshan was born on 1st January 2000.", photo: "assets/photos/chapter-father.jpg" },
-    { year: "2010", title: "School Days", text: "Hardworking student, always helping others.", photo: "assets/photos/gallery-1.jpg" },
-    { year: "2020", title: "Fatherhood", text: "Became a wonderful father and pillar of the family.", photo: "assets/photos/gallery-2.jpg" },
-    { year: "2026", title: "Today", text: "Celebrating your birthday on 23 December.", photo: "assets/photos/chapter-father.jpg" },
-  ],
-
-  /* Gallery photos for album */
+  /* Concise starter gallery */
   gallery: [
-    { src: "assets/photos/chapter-father.jpg", caption: "Father's portrait", date: "Always" },
-    { src: "assets/photos/gallery-1.jpg", caption: "Family moment", date: "Memory" },
-    { src: "assets/photos/gallery-2.jpg", caption: "Together", date: "Everyday" },
-    { src: "assets/photos/gallery-3.jpg", caption: "Smile", date: "Today" },
-    { src: "assets/photos/hero.jpg", caption: "Birthday banner", date: "23 December" },
+    { src: "assets/photos/hero.jpg", caption: "Candles lit for you today", date: "Birthday Morning" },
+    { src: "assets/photos/chapter-father.jpg", caption: "Quiet coffee & morning light", date: "Your Corner" },
+    { src: "assets/photos/gallery-1.jpg", caption: "Table set for the whole crew", date: "Family Dinner" },
+    { src: "assets/photos/gallery-2.jpg", caption: "Pages we still keep", date: "Heirloom Album" },
+    { src: "assets/photos/gallery-3.jpg", caption: "A sparkler for a new year", date: "Evening Wish" },
   ],
 
-  /* Gift ideas */
+  /* Secret gifts (Only visible when signed in as the Birthday Person!) */
   gifts: [
-    { name: "A heartfelt letter", description: "Write down all the things you appreciate about him." },
-    { name: "Family photo album", description: "Collect all your favorite photos together." },
-    { name: "His favorite meal", description: "Cook the food he loves most." },
-    { name: "Quality time", description: "Spend the day together, just you and him." },
+    {
+      name: "Handwritten Family Letter Book",
+      description: "Mom, Sister, and Brother each wrote a full letter inside a linen-bound keepsake book—waiting on your bedside table tonight.",
+      fromName: "Mom, Sis & Bro",
+      link: "",
+    },
+    {
+      name: "Sunday Morning Coffee & Escape",
+      description: "A surprise weekend breakfast + scenic drive voucher for just the two of you—pick any Sunday this month!",
+      fromName: "Mom",
+      link: "",
+    },
+    {
+      name: "The Watch Strap You Mentioned",
+      description: "We noticed you looking at that vintage brown leather strap months ago. Look inside the top drawer!",
+      fromName: "Sister & Brother",
+      link: "",
+    },
   ],
 };
