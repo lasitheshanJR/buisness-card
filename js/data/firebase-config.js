@@ -11,18 +11,19 @@ import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
 
 export const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyD6OWcsaK_zOXu1mGRUCgkhKifq6JeY0Tk",
-  authDomain: "wishes-ec8d1.firebaseapp.com",
-  projectId: "wishes-ec8d1",
-  storageBucket: "wishes-ec8d1.firebasestorage.app",
-  messagingSenderId: "530984434390",
-  appId: "1:530984434390:web:6c37a89dc216a0506ae777",
-  measurementId: "G-E23B35P4QY"
+  apiKey: import.meta.env.VITE_apiKey,
+  authDomain: import.meta.env.VITE_authDomain,
+  projectId: import.meta.env.VITE_projectId,
+  storageBucket: import.meta.env.VITE_storageBucket,
+  messagingSenderId: import.meta.env.VITE_messagingSenderId,
+  appId: import.meta.env.VITE_appId,
+  measurementId: import.meta.env.VITE_measurementId
 };
 
 /* Crew Admin email(s) — only these Google accounts can assign the birthday person */
 export const ADMIN_EMAILS = [
-  "admin@familycrew.com"
+  "admin@familycrew.com",
+  "techlasi333@gmail.com"
 ];
 
 export function isFirebaseConfigured() {
